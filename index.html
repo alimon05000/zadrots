@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechCompare - Сравнение видеокарт и процессоров</title>
+    <meta name="description" content="Точное сравнение характеристик видеокарт и процессоров">
+    <meta name="theme-color" content="#2563eb">
+    <link rel="manifest" href="data:application/json,{
+      \"name\": \"TechCompare\",
+      \"short_name\": \"TechCompare\",
+      \"description\": \"Сравнение видеокарт и процессоров\",
+      \"start_url\": \".\",
+      \"display\": \"standalone\",
+      \"background_color\": \"#2563eb\",
+      \"theme_color\": \"#2563eb\",
+      \"icons\": [
+        {
+          \"src\": \"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjE5MiIgaGVpZ2h0PSIxOTIiIHJ4PSI0MCIgZmlsbD0iIzI1NjNlYiIvPjxwYXRoIGQ9Ik05NiA0MEM4OS4zNzAxIDQwIDgzLjQ3MDcgNDIuNDI4NiA3OS4wMjg3IDQ2Ljg3MDdDNzQuNTg2NiA1MS4zMTI4IDcyLjE1OCA1Ny4yMTIyIDcyLjE1OCA2My44NDE5VjExOC4zMkM2OS4wNjY3IDEyMC4wNTMgNjYuNTY2NyAxMjIuNTUzIDY0LjgzNTQgMTI1LjY0NEw0OS45MDA0IDE1Mi4wNzlDNDguMzc4NSAxNTQuODQyIDQ4LjU0NDggMTU4LjA2OCA1MC4zNDU0IDE2MC42ODZDNTIuMTQ2MSAxNjMuMzA0IDU1LjI3OTQgMTY0Ljg1NyA1OC40NjU0IDE2NC44NTdIMTMzLjUzNUMxMzYuNzIxIDE2NC44NTcgMTM5Ljg1NCAxNjMuMzA0IDE0MS42NTUgMTYwLjY4NkMxNDMuNDU1IDE1OC4wNjggMTQzLjYyMiAxNTQuODQyIDE0Mi4xIDE1Mi4wNzlMMTI3LjE2NSAxMjUuNjQ0QzEyNS40MzMgMTIyLjU1MyAxMjIuOTMzIDEyMC4wNTMgMTE5Ljg0MiAxMTguMzJWNjMuODQxOUMxMTkuODQyIDU3LjIxMjIgMTE3LjQxMyA1MS4zMTI4IDExMi45NzEgNDYuODcwN0MxMDguNTI5IDQyLjQyODYgMTAyLjYzIDQwIDk2IDQwWiIgZmlsbD0id2hpdGUiLz48L3N2Zz4=\",
+          \"sizes\": \"192x192\",
+          \"type\": \"image/svg+xml\"
+        }
+      ]
+    }">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #64748b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #e2e8f0;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --border-radius: 12px;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 0.8rem 1.5rem;
+            background: var(--gray);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            border: none;
+            outline: none;
+        }
+
+        .tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .tab:hover:not(.active) {
+            background: #cbd5e1;
+        }
+
+        .search-container {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .search {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            border: 2px solid var(--gray);
+            border-radius: 50px;
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--secondary);
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .comparison-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .component-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .component-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .component-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+
+        .component-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .component-type {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        .component-details {
+            padding: 1.5rem;
+        }
+
+        .spec {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.7rem 0;
+            border-bottom: 1px solid var(--gray);
+        }
+
+        .spec:last-child {
+            border-bottom: none;
+        }
+
+        .spec-name {
+            color: var(--secondary);
+        }
+
+        .spec-value {
+            font-weight: 600;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 1.5rem;
+            background: var(--primary);
+            color: white;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            text-decoration: none;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-block {
+            display: flex;
+            width: 100%;
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background: #475569;
+        }
+
+        .compare-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.3rem 0.7rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .badge-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .badge-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .badge-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .performance-bar {
+            height: 8px;
+            background: var(--gray);
+            border-radius: 4px;
+            margin: 0.5rem 0;
+            overflow: hidden;
+        }
+
+        .performance-value {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--secondary);
+            font-size: 0.9rem;
+        }
+
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--gray);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .notification-success {
+            border-left: 4px solid var(--success);
+        }
+
+        .notification-error {
+            border-left: 4px solid var(--danger);
+        }
+
+        /* Анимации */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        /* Темная тема */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-color: #0f172a;
+                color: #e2e8f0;
+            }
+
+            .card, .component-card {
+                background: #1e293b;
+            }
+
+            .search {
+                background: #1e293b;
+                border-color: #334155;
+                color: #e2e8f0;
+            }
+
+            .tab {
+                background: #334155;
+                color: #cbd5e1;
+            }
+
+            .tab:hover:not(.active) {
+                background: #475569;
+            }
+
+            .spec {
+                border-bottom-color: #334155;
+            }
+
+            .spec-name {
+                color: #94a3b8;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>TechCompare</h1>
+            <p class="subtitle">Точное сравнение видеокарт и процессоров</p>
+        </header>
+
+        <div class="card">
+            <h2 class="card-title">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                </svg>
+                Выбор компонентов
+            </h2>
+
+            <div class="tabs">
+                <button class="tab active" data-type="gpu">Видеокарты</button>
+                <button class="tab" data-type="cpu">Процессоры</button>
+            </div>
+
+            <div class="search-container">
+                <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" class="search" placeholder="Поиск видеокарт...">
+            </div>
+
+            <div class="comparison-grid" id="components-list">
+                <div class="loading">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 class="card-title">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                </svg>
+                Сравнение
+            </h2>
+
+            <div class="comparison-grid" id="comparison-container">
+                <div class="component-card">
+                    <div class="component-header">
+                        <div class="component-name">Выберите компонент</div>
+                        <div class="component-type">для сравнения</div>
+                    </div>
+                    <div class="component-details">
+                        <p>Выберите компонент из списка выше, чтобы добавить его к сравнению и увидеть детальную информацию.</p>
+                    </div>
+                </div>
+
+                <div class="component-card">
+                    <div class="component-header">
+                        <div class="component-name">Выберите компонент</div>
+                        <div class="component-type">для сравнения</div>
+                    </div>
+                    <div class="component-details">
+                        <p>Выберите компонент из списка выше, чтобы добавить его к сравнению и увидеть детальную информацию.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="compare-actions">
+                <button class="btn btn-block" id="compare-btn" disabled>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                        <polyline points="16 7 22 7 22 13"></polyline>
+                    </svg>
+                    Сравнить выбранное
+                </button>
+                <button class="btn btn-secondary btn-block" id="clear-btn" disabled>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                    </svg>
+                    Очистить
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>TechCompare © 2023 | Данные обновляются регулярно</p>
+    </footer>
+
+    <div class="notification" id="notification">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="notification-icon">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+        <span id="notification-text">Уведомление</span>
+    </div>
+
+    <script>
+        // Данные для демонстрации (в реальном приложении будут использоваться API)
+        const demoData = {
+            gpu: [
+                {
+                    id: 1,
+                    name: "NVIDIA GeForce RTX 4090",
+                    manufacturer: "NVIDIA",
+                    memory: 24,
+                    memoryType: "GDDR6X",
+                    coreClock: 2235,
+                    boostClock: 2520,
+                    cudaCores: 16384,
+                    tdp: 450,
+                    releaseDate: "2022-10-12",
+                    price: 159999,
+                    performance: 100
+                },
+                {
+                    id: 2,
+                    name: "AMD Radeon RX 7900 XTX",
+                    manufacturer: "AMD",
+                    memory: 24,
+                    memoryType: "GDDR6",
+                    coreClock: 1900,
+                    boostClock: 2500,
+                    streamProcessors: 6144,
+                    tdp: 355,
+                    releaseDate: "2022-12-13",
+                    price: 99999,
+                    performance: 92
+                },
+                {
+                    id: 3,
+                    name: "NVIDIA GeForce RTX 4080",
+                    manufacturer: "NVIDIA",
+                    memory: 16,
+                    memoryType: "GDDR6X",
+                    coreClock: 2205,
+                    boostClock: 2505,
+                    cudaCores: 9728,
+                    tdp: 320,
+                    releaseDate: "2022-11-16",
+                    price: 109999,
+                    performance: 85
+                },
+                {
+                    id: 4,
+                    name: "AMD Radeon RX 7900 XT",
+                    manufacturer: "AMD",
+                    memory: 20,
+                    memoryType: "GDDR6",
+                    coreClock: 1500,
+                    boostClock: 2400,
+                    streamProcessors: 5376,
+                    tdp: 315,
+                    releaseDate: "2022-12-13",
+                    price: 89999,
+                    performance: 82
+                },
+                {
+                    id: 5,
+                    name: "NVIDIA GeForce RTX 4070 Ti",
+                    manufacturer: "NVIDIA",
+                    memory: 12,
+                    memoryType: "GDDR6X",
+                    coreClock: 2310,
+                    boostClock: 2610,
+                    cudaCores: 7680,
+                    tdp: 285,
+                    releaseDate: "2023-01-05",
+                    price: 79999,
+                    performance: 76
+                },
+                {
+                    id: 6,
+                    name: "NVIDIA GeForce RTX 3090 Ti",
+                    manufacturer: "NVIDIA",
+                    memory: 24,
+                    memoryType: "GDDR6X",
+                    coreClock: 1560,
+                    boostClock: 1860,
+                    cudaCores: 10752,
+                    tdp: 450,
+                    releaseDate: "2022-03-29",
+                    price: 129999,
+                    performance: 88
+                }
+            ],
+            cpu: [
+                {
+                    id: 101,
+                    name: "Intel Core i9-13900K",
+                    manufacturer: "Intel",
+                    cores: 24,
+                    threads: 32,
+                    baseClock: 3.0,
+                    boostClock: 5.8,
+                    cache: 36,
+                    tdp: 125,
+                    releaseDate: "2022-10-20",
+                    price: 59999,
+                    performance: 100
+                },
+                {
+                    id: 102,
+                    name: "AMD Ryzen 9 7950X",
+                    manufacturer: "AMD",
+                    cores: 16,
+                    threads: 32,
+                    baseClock: 4.5,
+                    boostClock: 5.7,
+                    cache: 80,
+                    tdp: 170,
+                    releaseDate: "2022-09-27",
+                    price: 57999,
+                    performance: 98
+                },
+                {
+                    id: 103,
+                    name: "Intel Core i7-13700K",
+                    manufacturer: "Intel",
+                    cores: 16,
+                    threads: 24,
+                    baseClock: 3.4,
+                    boostClock: 5.4,
+                    cache: 30,
+                    tdp: 125,
+                    releaseDate: "2022-10-20",
+                    price: 42999,
+                    performance: 90
+                },
+                {
+                    id: 104,
+                    name: "AMD Ryzen 9 7900X",
+                    manufacturer: "AMD",
+                    cores: 12,
+                    threads: 24,
+                    baseClock: 4.7,
+                    boostClock: 5.6,
+                    cache: 76,
+                    tdp: 170,
+                    releaseDate: "2022-09-27",
+                    price: 44999,
+                    performance: 88
+                },
+                {
+                    id: 105,
+                    name: "Intel Core i5-13600K",
+                    manufacturer: "Intel",
+                    cores: 14,
+                    threads: 20,
+                    baseClock: 3.5,
+                    boostClock: 5.1,
+                    cache: 24,
+                    tdp: 125,
+                    releaseDate: "2022-10-20",
+                    price: 31999,
+                    performance: 80
+                },
+                {
+                    id: 106,
+                    name: "AMD Ryzen 7 7700X",
+                    manufacturer: "AMD",
+                    cores: 8,
+                    threads: 16,
+                    baseClock: 4.5,
+                    boostClock: 5.4,
+                    cache: 40,
+                    tdp: 105,
+                    releaseDate: "2022-09-27",
+                    price: 32999,
+                    performance: 78
+                }
+            ]
+        };
+
+        // Состояние приложения
+        const state = {
+            currentType: 'gpu',
+            components: [],
+            selectedItems: [],
+            searchQuery: ''
+        };
+
+        // Элементы DOM
+        const componentsList = document.getElementById('components-list');
+        const comparisonContainer = document.getElementById('comparison-container');
+        const searchInput = document.querySelector('.search');
+        const tabs = document.querySelectorAll('.tab');
+        const compareBtn = document.getElementById('compare-btn');
+        const clearBtn = document.getElementById('clear-btn');
+        const notification = document.getElementById('notification');
+        const notificationIcon = document.getElementById('notification-icon');
+        const notificationText = document.getElementById('notification-text');
+
+        // Инициализация приложения
+        function init() {
+            loadComponents();
+            setupEventListeners();
+            checkPWAInstallation();
+        }
+
+        // Загрузка компонентов
+        function loadComponents() {
+            // В реальном приложении здесь будет fetch запрос к API
+            state.components = demoData[state.currentType];
+            renderComponentsList();
+            updateSearchPlaceholder();
+        }
+
+        // Обновление плейсхолдера поиска
+        function updateSearchPlaceholder() {
+            searchInput.placeholder = `Поиск ${state.currentType === 'gpu' ? 'видеокарт' : 'процессоров'}...`;
+        }
+
+        // Рендер списка компонентов
+        function renderComponentsList() {
+            const filteredComponents = state.components.filter(component => 
+                component.name.toLowerCase().includes(state.searchQuery.toLowerCase())
+            );
+
+            if (filteredComponents.length === 0) {
+                componentsList.innerHTML = `
+                    <div class="component-card" style="grid-column: 1 / -1; text-align: center; padding: 2rem;">
+                        <h3>Ничего не найдено</h3>
+                        <p>Попробуйте изменить поисковый запрос</p>
+                    </div>
+                `;
+                return;
+            }
+
+            componentsList.innerHTML = filteredComponents.map(component => `
+                <div class="component-card fade-in">
+                    <div class="component-header">
+                        <div class="component-name">${component.name}</div>
+                        <div class="component-type">${component.manufacturer}</div>
+                    </div>
+                    <div class="component-details">
+                        <div class="spec">
+                            <span class="spec-name">Производительность</span>
+                            <span class="spec-value">
+                                <div class="performance-bar">
+                                    <div class="performance-value" style="width: ${component.performance}%"></div>
+                                </div>
+                                ${component.performance}%
+                            </span>
+                        </div>
+                        ${state.currentType === 'gpu' ? `
+                            <div class="spec">
+                                <span class="spec-name">Память</span>
+                                <span class="spec-value">${component.memory} GB ${component.memoryType}</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-name">Тактовая частота</span>
+                                <span class="spec-value">${component.boostClock} MHz</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-name">Ядра</span>
+                                <span class="spec-value">${component.cudaCores || component.streamProcessors}</span>
+                            </div>
+                        ` : `
+                            <div class="spec">
+                                <span class="spec-name">Ядра/Потоки</span>
+                                <span class="spec-value">${component.cores} / ${component.threads}</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-name">Тактовая частота</span>
+                                <span class="spec-value">${component.boostClock} GHz</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-name">Кэш</span>
+                                <span class="spec-value">${component.cache} MB</span>
+                            </div>
+                        `}
+                        <div class="spec">
+                            <span class="spec-name">TDP</span>
+                            <span class="spec-value">${component.tdp} W</span>
+                        </div>
+                        <div class="spec">
+                            <span class="spec-name">Цена</span>
+                            <span class="spec-value">${formatPrice(component.price)} ₽</span>
+                        </div>
+                        <button class="btn btn-block add-to-compare" data-id="${component.id}">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Добавить к сравнению
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Добавляем обработчики событий для кнопок
+            document.querySelectorAll('.add-to-compare').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = parseInt(e.currentTarget.dataset.id);
+                    addToComparison(id);
+                });
+            });
+        }
+
+        // Форматирование цены
+        function formatPrice(price) {
+            return new Intl.NumberFormat('ru-RU').format(price);
+        }
+
+        // Добавление компонента к сравнению
+        function addToComparison(id) {
+            if (state.selectedItems.length >= 2) {
+                showNotification('Можно сравнить только 2 компонента', 'error');
+                return;
+            }
+
+            const component = state.components.find(c => c.id === id);
+            if (!component) return;
+
+            if (state.selectedItems.some(item => item.id === id)) {
+                showNotification('Компонент уже добавлен к сравнению', 'error');
+                return;
+            }
+
+            state.selectedItems.push(component);
+            updateComparisonView();
+            updateButtonsState();
+            showNotification(`${component.name} добавлен к сравнению`, 'success');
+        }
+
+        // Обновление вида сравнения
+        function updateComparisonView() {
+            if (state.selectedItems.length === 0) {
+                comparisonContainer.innerHTML = `
+                    <div class="component-card">
+                        <div class="component-header">
+                            <div class="component-name">Выберите компонент</div>
+                            <div class="component-type">для сравнения</div>
+                        </div>
+                        <div class="component-details">
+                            <p>Выберите компонент из списка выше, чтобы добавить его к сравнению и увидеть детальную информацию.</p>
+                        </div>
+                    </div>
+                    <div class="component-card">
+                        <div class="component-header">
+                            <div class="component-name">Выберите компонент</div>
+                            <div class="component-type">для сравнения</div>
+                        </div>
+                        <div class="component-details">
+                            <p>Выберите компонент из списка выше, чтобы добавить его к сравнению и увидеть детальную информацию.</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            comparisonContainer.innerHTML = state.selectedItems.map(component => `
+                <div class="component-card">
+                    <div class="component-header">
+                        <div class="component-name">${component.name}</div>
+                        <div class="component-type">${component.manufacturer}</div>
+                    </div>
+                    <div class="component-details">
+                        <div class="spec">
+                            <span class="spec-name">Производительность</span>
+                            <span class="spec-value">
+                                <div class="performance-bar">
+                                    <div class="performance-value" style="width: ${component.performance}%"></div>
+                                </div>
+                                ${component.performance}%
+                            </span>
+                        </div>
+                        ${state.currentType === 'gpu' ? `
+                            <div class="spec">
+                                <span class="spec-name">Память</span>
+                                <span class="spec-value">${component.memory} GB ${component.memoryType}</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-name">Базовая частота</span>
+                                <span class="spec-value">${component.coreClock} MHz</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-name">Boost частота</span>
+                                <span class="spec-value">${component.boostClock} MHz</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-name">Ядра</span>
+                                <span class="spec-value">${component.cudaCores || component.streamProcessors}</span>
+                            </div>
+                        ` : `
+                            <div class="spec">
+                                <span class="spec-name">Ядра</span>
+                                <span class="spec-value">${component.cores}</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-name">Потоки</span>
+                                <span class="spec-value">${component.threads}</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-name">Базовая частота</span>
+                                <span class="spec-value">${component.baseClock} GHz</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-name">Boost частота</span>
+                                <span class="spec-value">${component.boostClock} GHz</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-name">Кэш</span>
+                                <span class="spec-value">${component.cache} MB</span>
+                            </div>
+                        `}
+                        <div class="spec">
+                            <span class="spec-name">TDP</span>
+                            <span class="spec-value">${component.tdp} W</span>
+                        </div>
+                        <div class="spec">
+                            <span class="spec-name">Дата выхода</span>
+                            <span class="spec-value">${formatDate(component.releaseDate)}</span>
+                        </div>
+                        <div class="spec">
+                            <span class="spec-name">Цена</span>
+                            <span class="spec-value">${formatPrice(component.price)} ₽</span>
+                        </div>
+                        <button class="btn btn-secondary btn-block remove-from-compare" data-id="${component.id}">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Убрать из сравнения
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Добавляем обработчики событий для кнопок удаления
+            document.querySelectorAll('.remove-from-compare').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = parseInt(e.currentTarget.dataset.id);
+                    removeFromComparison(id);
+                });
+            });
+        }
+
+        // Форматирование даты
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return new Intl.DateTimeFormat('ru-RU').format(date);
+        }
+
+        // Удаление компонента из сравнения
+        function removeFromComparison(id) {
+            state.selectedItems = state.selectedItems.filter(item => item.id !== id);
+            updateComparisonView();
+            updateButtonsState();
+            showNotification('Компонент удален из сравнения', 'success');
+        }
+
+        // Обновление состояния кнопок
+        function updateButtonsState() {
+            compareBtn.disabled = state.selectedItems.length < 2;
+            clearBtn.disabled = state.selectedItems.length === 0;
+        }
+
+        // Показать уведомление
+        function showNotification(message, type = 'success') {
+            notification.className = 'notification';
+            notification.classList.add(`notification-${type}`);
+            notification.classList.add('show');
+            
+            notificationText.textContent = message;
+            
+            // Иконка в зависимости от типа уведомления
+            if (type === 'success') {
+                notificationIcon.innerHTML = '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline>';
+            } else {
+                notificationIcon.innerHTML = '<circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line>';
+            }
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Настройка обработчиков событий
+        function setupEventListeners() {
+            // Переключение вкладок
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    state.currentType = tab.dataset.type;
+                    state.selectedItems = [];
+                    state.searchQuery = '';
+                    searchInput.value = '';
+                    loadComponents();
+                    updateComparisonView();
+                    updateButtonsState();
+                });
+            });
+
+            // Поиск
+            searchInput.addEventListener('input', (e) => {
+                state.searchQuery = e.target.value;
+                renderComponentsList();
+            });
+
+            // Кнопка сравнения
+            compareBtn.addEventListener('click', () => {
+                if (state.selectedItems.length < 2) return;
+                
+                // В реальном приложении здесь будет переход на страницу детального сравнения
+                showNotification('Функция детального сравнения в разработке', 'error');
+            });
+
+            // Кнопка очистки
+            clearBtn.addEventListener('click', () => {
+                state.selectedItems = [];
+                updateComparisonView();
+                updateButtonsState();
+                showNotification('Сравнение очищено', 'success');
+            });
+        }
+
+        // Проверка установки PWA
+        function checkPWAInstallation() {
+            if (window.matchMedia('(display-mode: standalone)').matches) {
+                console.log('Запущено как PWA');
+            }
+        }
+
+        // Запуск приложения
+        init();
+
+        // Регистрация Service Worker для PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').then(registration => {
+                    console.log('SW registered: ', registration);
+                }).catch(registrationError => {
+                    console.log('SW registration failed: ', registrationError);
+                });
+            });
+        }
+    </script>
+</body>
+</html>
